@@ -7,6 +7,9 @@ results/*
 # Superseded documents, kept on this machine only
 archive/
 
+# LaTeX report (Springer LNCS), kept on this machine only
+springer-lncs/
+
 # Python
 __pycache__/
 *.py[cod]

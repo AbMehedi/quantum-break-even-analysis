@@ -2,7 +2,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 RUN := docker compose run --rm dev
 
-.PHONY: build shell test data lock results docs docs-build
+.PHONY: build shell test data lock results study-figures docs docs-build
 
 build:   ## Build the image
 	docker compose build dev
@@ -14,6 +14,8 @@ data:    ## Download and verify the P450 dataset (about 600 MB)
 	$(RUN) bash scripts/fetch_data.sh
 results: ## Recompute figures and docs/results.md
 	$(RUN) python scripts/run_stage1.py
+study-figures: ## Redraw the figures in docs/study
+	$(RUN) python scripts/make_study_figures.py
 lock:    ## Re-resolve requirements.txt into requirements.lock
 	docker run --rm --platform linux/amd64 -v "$(CURDIR)":/work -w /work -e HOME=/tmp \
 	  -u $(HOST_UID):$(HOST_GID) ghcr.io/astral-sh/uv:python3.11-bookworm-slim \

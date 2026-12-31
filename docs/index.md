@@ -47,6 +47,7 @@ For comparison, published hardware estimates run from **1 to 2 mW** (optimistic 
 
 ## Where to go next
 
+- **Want the full story?** The [Study guide](study/index.md) explains everything step by step, with worked examples.
 - **New here?** Read [Background](background.md), then [Methodology](methodology.md).
 - **Writing code?** Read [Architecture](architecture.md), [Implementation](implementation.md), then the [Roadmap](roadmap.md).
 - **Checking a number?** Go to [Data and evidence](data.md).
