@@ -1,0 +1,70 @@
+# Documentation site. Preview with `make docs`, build with `make docs-build`.
+[project]
+site_name = "Quantum break-even analysis"
+site_description = "Energy break-even analysis for fault-tolerant quantum chemistry"
+# Set site_url once the site has a public address.
+docs_dir = "docs"
+site_dir = "site"
+nav = [
+  { "Overview" = "index.md" },
+  { "Research" = [
+    { "Background" = "background.md" },
+    { "Methodology" = "methodology.md" },
+    { "Data and evidence" = "data.md" },
+  ] },
+  { "Findings" = [
+    { "Results" = "results.md" },
+    { "Discussion" = "discussion.md" },
+  ] },
+  { "Software" = [
+    { "Requirements" = "requirements.md" },
+    { "Architecture" = "architecture.md" },
+    { "Implementation" = "implementation.md" },
+    { "Development" = "development.md" },
+    { "Testing" = "testing.md" },
+  ] },
+  { "Roadmap" = "roadmap.md" },
+  { "References" = "references.md" },
+]
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+footnotes = {}
+tables = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tasklist.custom_checkbox = true

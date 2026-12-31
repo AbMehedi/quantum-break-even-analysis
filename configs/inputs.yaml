@@ -1,0 +1,34 @@
+# Every input: value or [low, high], unit, source, status.
+# status: verified = checked against the source or recomputed here
+#         secondary = taken from a summary, search result or news report; read the primary before citing
+#         assumed = our choice, no source yet
+# Write exponents with a sign (4.08e+9), or YAML reads them as text.
+as_of: 2027-01-01
+
+# Whole-server power at 100% SPECpower_ssj2008 load / physical cores. SPECpower is a Java workload; chemistry codes may draw more.
+# Low: 2x EPYC 7713, 256 GB, 468 W / 128 cores; same CPUs and memory as the Improv nodes used by arXiv:2611.34889.
+# High: 2x Xeon Platinum 8280, 192 GB, 432 W / 56 cores; stand-in for Goings et al. 2022, who do not state their hardware.
+watts_per_core: {range: [3.7, 7.7], unit: W per physical core, status: secondary, source: "SPECpower_ssj2008 results 20210221-01064 (low) and 20190409-00952 (high), spec.org, accessed 2027-01-01"}
+grid_g_per_kwh: {range: [20, 736], unit: g CO2e/kWh, status: secondary, source: "Schilter et al. 2024, full text not yet checked; national averages for 2025 run from about 28 (Norway) to 699 (South Africa), Ember via Our World in Data"}
+
+classical:
+  - {id: p450_goings, system: P450, label: "DMRG, Goings 2022", core_hours: [4570, 36564], convergence: "projected, disputed", status: verified, source: "Goings et al. 2022 Table 2: estimates for space X at bond dimension 1500 and 3000, not completed runs; energies for spaces d and e disputed by arXiv:2611.34889"}
+  - {id: p450_koh, system: P450, label: "Selected CI, Koh 2026", core_hours: [24471, 71138], convergence: extrapolated, status: verified, source: "arXiv:2611.34889 Fig. 3 table, PT2 criterion: (0.8808-2.561)e8 allocated core-s; one spin state, 2MS=5"}
+  - {id: femoco_afqmc, system: FeMoco, label: "Neural net + AFQMC, 2026", node_hours: [2240, 2240], watts_per_node: [1100, 1860], convergence: "near reference, bias not bounded", status: secondary, source: "1280 nodes x 1.75 h as cited in arXiv:2611.34889 Fig. 3; primary paper not read. Node power: TOP500 42.22 MW / (13,789,440 cores / 608 per node) = 1.86 kW; low end assumed 60%"}
+  - {id: femoco_koh, system: FeMoco, label: "Selected CI, Koh 2026", core_hours: [578900, 9727000], convergence: extrapolated, status: verified, source: "arXiv:2611.34889 Fig. 3 table, PT2 criterion: (2.084-35.02)e9 allocated core-s"}
+  - {id: femoco_dmrg, system: FeMoco, label: "DMRG reference", core_hours: [4.08e+9, 4.08e+9], convergence: extrapolated, status: secondary, source: "Projection for two UDMRG sweeps, quoted in arXiv:2611.34889 Sec. III; primary paper not read"}
+
+# Published wall-plug or model estimates of machine power per physical qubit
+qubit_power:
+  - {id: optimised, label: "Optimised full stack", watts: [0.001, 0.002], status: verified, source: "Fellous-Asiani et al. 2023 Sec. V G: 1-2 mW, scenario A, which assumes 1 mW control electronics; they put current electronics at 15-30 mW"}
+  - {id: rand, label: "Parker and Vermeer", watts: [6, 6], status: verified, source: "Parker and Vermeer 2023, arXiv:2304.14344: 6.25 W, which they call extremely rough"}
+  - {id: high, label: "Dallaire-Demers", watts: [12, 12], status: secondary, source: "arXiv:2603.25519 sec. 5.1, uncited there. Cross-check: Cordier et al. 2025 surface-code case, (1227 + 107) kW / 100,000 qubits = 13 W"}
+
+quantum:
+  - {id: p450_thc, system: P450, label: THC, toffoli: 7.8e+9, logical_qubits: 1434, status: verified, source: "Goings et al. 2022; recomputed from Zenodo 5941130"}
+  - {id: p450_bliss, system: P450, label: BLISS-THC, toffoli: 1.7e+9, logical_qubits: 999, status: verified, source: "arXiv:2501.06165 Table II"}
+  - {id: femoco_thc, system: FeMoco, label: THC, toffoli: 3.2e+10, logical_qubits: 2196, status: verified, source: "Lee et al. 2021, Li Hamiltonian, THC rank 450"}
+  - {id: femoco_bliss, system: FeMoco, label: BLISS-THC, toffoli: 4.3e+9, logical_qubits: 1512, status: verified, source: "arXiv:2501.06165 Table VII"}
+
+# Selected-CI CPU seconds per P450 space; fixed-size runs, not all converged to 1.6 mHa
+p450_ladder_cpu_seconds: {values: {C: 18611, D: 107724, E: 171551, F: 2123324, G: 1930924, X: 8421981}, status: secondary, source: "arXiv:2611.34889 Table 4"}

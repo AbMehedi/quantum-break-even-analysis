@@ -1,0 +1,13 @@
+# Direct dependencies. After editing, regenerate the lock: make lock
+pyscf==2.15.1
+block2==0.5.4
+openfermion[resources]==1.8.1
+SALib==1.6.0
+nvidia-ml-py==13.620.70
+numpy==2.4.6
+scipy==1.17.1
+h5py==3.16.0
+pandas==3.0.6
+pyyaml==6.0.5
+matplotlib
+pytest==9.2.0

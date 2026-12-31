@@ -1,0 +1,30 @@
+name: qbreakeven
+
+services:
+  dev:
+    build: .
+    image: qbreakeven:dev
+    platform: linux/amd64
+    # Run as you, so files written to the repo are not owned by root.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - .:/work
+    init: true
+
+  docs:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.11-slim-bookworm
+        RUN pip install --no-cache-dir zensical==0.1.8
+        WORKDIR /work
+    image: qbreakeven:docs
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HOME: /tmp
+    volumes:
+      - .:/work
+    ports:
+      - "127.0.0.1:8001:8000"
+    init: true
+    command: zensical serve -a 0.0.0.0:8000

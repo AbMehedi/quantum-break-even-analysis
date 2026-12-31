@@ -1,0 +1,10 @@
+[project]
+name = "qbreakeven"
+version = "0.1.0"
+description = "Energy break-even analysis for fault-tolerant quantum chemistry"
+requires-python = ">=3.11,<3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["hardware: needs real power counters; run on the measurement node"]

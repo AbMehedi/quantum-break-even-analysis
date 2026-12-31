@@ -1,0 +1,53 @@
+# Quantum break-even analysis
+
+**Question:** which way of solving a hard chemistry problem uses less energy and emits less carbon: today's classical methods, or a future fault-tolerant quantum computer?
+
+## The idea in one minute
+
+A classical computer needs a known amount of energy to solve the problem. A quantum computer would need a certain number of qubits for a certain time. Divide one by the other and you get the **break-even power**: the most power each physical qubit may use before the quantum computer loses.
+
+```mermaid
+flowchart LR
+  A[Published classical<br/>computing time] --> B[Classical energy]
+  C[Published quantum<br/>gate and qubit counts] --> D[Qubits and hours]
+  B --> E[Break-even power<br/>per qubit]
+  D --> E
+  E --> F{Real hardware<br/>below this?}
+  F -->|yes| G[Quantum uses less energy]
+  F -->|no| H[Classical uses less energy]
+```
+
+## The answer so far
+
+Preliminary. Assumes 0.1% qubit error, the BLISS-THC algorithm and one run.
+
+| Problem | Break-even power per qubit | Reading |
+| --- | --- | --- |
+| P450 (drug metabolism enzyme) | 0.35 to 11 mW | Quantum needs very efficient hardware |
+| FeMoco (nitrogen fixation), newer classical methods | 11 to 400 mW | A more reachable target |
+| FeMoco, older DMRG projection | 80 to 170 W | Much easier to beat, but no longer the best classical method |
+
+For comparison, published hardware estimates run from **1 to 2 mW** (optimistic future design) to **6 to 12 W** (scaled from today's machines). That gap of several thousand times decides the answer. See [Discussion](discussion.md).
+
+## Scope
+
+| In scope | Out of scope |
+| --- | --- |
+| Published data only | Measuring power ourselves |
+| P450 and FeMoco | Other molecules, batteries, catalysts |
+| Energy, break-even power and carbon | Price and purchase cost |
+| Calculations that run on a laptop | Rerunning large simulations |
+
+## What this project contributes
+
+1. A break-even target in **energy and carbon**. The closest study, [Koh et al. (2026)](https://arxiv.org/abs/2611.34889), gives price and time only.
+2. Classical methods and quantum algorithms compared on one consistent model.
+3. A ranking of which assumptions matter most.
+4. Open code and an input table where every number has a source and a status.
+
+## Where to go next
+
+- **New here?** Read [Background](background.md), then [Methodology](methodology.md).
+- **Writing code?** Read [Architecture](architecture.md), [Implementation](implementation.md), then the [Roadmap](roadmap.md).
+- **Checking a number?** Go to [Data and evidence](data.md).
+- **Running it?** Follow [Development](development.md).

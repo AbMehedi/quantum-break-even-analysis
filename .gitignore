@@ -1,0 +1,34 @@
+# Data and results: recreate with `make data` and `make results`
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+
+# Superseded documents, kept on this machine only
+archive/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+
+# Generated site, caches and scratch
+site/
+.cache/
+tmp_dmrg/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
