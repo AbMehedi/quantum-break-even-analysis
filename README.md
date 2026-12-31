@@ -40,3 +40,7 @@ Your files are mounted into the container, so edit them with your normal editor.
 | `data/`, `results/` | Local only, recreated with `make` |
 
 On Apple Silicon the image runs under x86 emulation, which is slower and has not been tested.
+
+## License
+
+[MIT](LICENSE). The P450 dataset is not included here; it is published by its authors under CC-BY-4.0 ([Zenodo 5941130](https://zenodo.org/record/5941130)).
