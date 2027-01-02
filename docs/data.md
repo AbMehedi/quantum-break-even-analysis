@@ -14,6 +14,20 @@ All inputs live in `configs/inputs.yaml`. This page explains them and says how f
 | FeMoco, neural net + AFQMC | 1,280 nodes for 1.75 hours | Secondary | Cited by Koh et al. The original paper has not been read |
 | FeMoco, DMRG | 4.08 billion core-hours | Secondary | Projection quoted by Koh et al. The original paper has not been read |
 
+### How finished is each classical cost?
+
+| Label | Meaning | Everyday example | Where it applies |
+| --- | --- | --- | --- |
+| **Projected** | Estimated without completing the full run | You time one wall, then estimate painting the whole house | P450 DMRG, FeMoco DMRG |
+| **Extrapolated** | Real smaller runs, with their trend extended to the target | You run 1, 2 and 5 km, then predict your marathon time | P450 and FeMoco selected CI |
+| **Finished, error not strictly bounded** | The run was completed, but nothing guarantees a maximum error | A scale that is usually close, with no stated tolerance | FeMoco AFQMC |
+
+Extrapolation is one way to make a projection, so the first two overlap. Neither is a finished run at the target accuracy of 1.6 mHa.
+
+**Why the AFQMC error is not bounded.** AFQMC uses random sampling, which gives two kinds of error. The random part can be estimated and shrinks with more samples. The other part, called bias, comes from an approximation that keeps the method stable. More samples do not remove it, and its size is not known for certain.
+
+**Effect on the result.** If the true classical cost is higher than the estimate, the quantum target gets easier. If it is lower, the target gets harder.
+
 **Known dispute.** Koh et al. found energies 31.8 and 22.1 mHa below the published P450 DMRG values for two smaller active spaces (D and E), and their own DMRG agreed. The target is 1.6 mHa, so the older DMRG results may not have reached the true answer.
 
 ## Classical power

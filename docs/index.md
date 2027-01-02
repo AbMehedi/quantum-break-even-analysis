@@ -4,7 +4,25 @@
 
 ## The idea in one minute
 
-A classical computer needs a known amount of energy to solve the problem. A quantum computer would need a certain number of qubits for a certain time. Divide one by the other and you get the **break-even power**: the most power each physical qubit may use before the quantum computer loses.
+Nobody knows how much power a large quantum computer will draw, because none has been built. So we ask a question we can answer: **how little power would it have to draw to use less energy than a classical computer on the same problem?**
+
+The classical computer's energy becomes the quantum computer's energy budget. Spread that budget over the whole quantum run and all its qubits, and you get the **break-even power per qubit**.
+
+**Example: P450, using the most expensive classical estimate**
+
+| Step | Value |
+| --- | --- |
+| Energy the classical computer uses | 548 kWh |
+| Time the quantum computer needs | 14.8 hours |
+| Power the whole quantum machine may draw | 548 kWh ÷ 14.8 h = 37 kW |
+| Physical qubits sharing that power | 3.3 million |
+| **Break-even power per qubit** | 37 kW ÷ 3.3 million = **11 mW** |
+
+- **Below 11 mW per qubit:** the quantum computer uses less energy.
+- **At 11 mW:** both use the same energy.
+- **Above 11 mW:** the classical computer uses less energy.
+
+"Power per qubit" means the power of the complete machine, including cooling and control electronics, divided by its number of physical qubits. It is not the power used by the qubit itself. A higher break-even power is an easier target for quantum hardware.
 
 ```mermaid
 flowchart LR
@@ -37,6 +55,8 @@ For comparison, published hardware estimates run from **1 to 2 mW** (optimistic 
 | P450 and FeMoco | Other molecules, batteries, catalysts |
 | Energy, break-even power and carbon | Price and purchase cost |
 | Calculations that run on a laptop | Rerunning large simulations |
+
+The comparison applies only where a classical answer is within reach. See [When classical computers reach their limit](discussion.md#when-classical-computers-reach-their-limit).
 
 ## What this project contributes
 

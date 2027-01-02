@@ -32,6 +32,20 @@ The model today uses BLISS-THC. Hardware rows compare quantum energy with the cl
 - **Chemists** can cut emissions now by choosing an efficient classical method and a clean grid.
 - **Claims that quantum is greener** hold only under stated hardware, algorithm and baseline assumptions.
 
+## When classical computers reach their limit
+
+Classical methods cannot solve every problem. This study does not claim that they can. It compares energy only where a classical answer is within reach.
+
+| Case | What break-even power means |
+| --- | --- |
+| Classical can solve it | The energy comparison is valid |
+| Classical can solve it, but at a very high cost | Still valid, and the quantum target gets easier |
+| Classical cannot reach the required accuracy | There is no classical energy to compare with, so break-even power does not apply. The question becomes whether quantum can solve it at all |
+
+**Why P450 and FeMoco can be compared.** Published classical cost estimates exist for both. The limit also depends on the method, and it moves: the cost of FeMoco fell from a projected 4.08 billion core-hours with DMRG to an AFQMC run of under two hours on a supercomputer.
+
+**What remains uncertain.** Most of these costs are projected or extrapolated, and the AFQMC error is not strictly bounded ([what these labels mean](data.md#how-finished-is-each-classical-cost)). If a classical method never reaches the target accuracy, its energy figure is only a lower bound, and the true quantum target would be easier. For larger molecules, quantum computers may win because classical methods fail. This study does not test that.
+
 ## Limitations
 
 | Limitation | Effect |

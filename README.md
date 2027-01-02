@@ -17,6 +17,17 @@ make docs    # preview the documentation at http://localhost:8001
 
 Your files are mounted into the container, so edit them with your normal editor. No rebuild is needed for code changes.
 
+## Important commands
+
+The documentation server does not start by itself after a reboot. Run these from the project folder:
+
+```bash
+docker compose up -d docs      # start it in the background at http://localhost:8001
+docker compose ps docs         # check whether it is running
+docker compose logs -f docs    # follow its log (Ctrl+C leaves the server running)
+docker compose stop docs       # stop it
+```
+
 ## Working together
 
 1. Update: `git switch main && git pull`
