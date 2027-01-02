@@ -4,6 +4,12 @@
 
 The unit of comparison is **one ground-state energy** of a fixed active space, with a target error of 1.6 mHa. Both sides solve the same problem. Effects outside the active space are left out on both sides.
 
+- **Ground-state energy:** the lowest energy the molecule's electrons can have. We count the cost of computing it once, for one geometry.
+- **Fixed active space:** the electrons and orbitals treated accurately, chosen in advance and the same for both sides.
+- **Why the rest is left out:** both approaches would need a similar classical correction for it, and the published gate counts and core-hours cover only the active space.
+
+**Limitation.** The 1.6 mHa error is relative to the exact answer for the active space, not for the real molecule. The result compares energy use on this core problem, not on a complete chemistry study.
+
 A chemist usually needs the *difference* between two energies. That takes two calculations on either side, so to first order the comparison does not change.
 
 ## Step 1: classical energy
