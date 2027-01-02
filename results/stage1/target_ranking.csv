@@ -1,0 +1,18 @@
+system,input,total_index,confidence
+P450,Qubit error rate,0.4932,0.0206
+P450,Quantum algorithm,0.2984,0.012
+P450,Decoding and reaction time,0.1465,0.0072
+P450,Classical core-hours,0.0721,0.003
+P450,Magic-state factories,0.0073,0.0006
+P450,Cycle time,0.0001,0.0
+P450,Classical watts,0.0,0.0
+FeMoco,Classical method,0.3822,0.0162
+FeMoco,Qubit error rate,0.2932,0.0119
+FeMoco,Quantum algorithm,0.1842,0.0079
+FeMoco,Classical core-hours,0.1138,0.0094
+FeMoco,Decoding and reaction time,0.0957,0.0049
+FeMoco,Confidence stretch,0.007,0.0003
+FeMoco,Magic-state factories,0.0062,0.0004
+FeMoco,Classical watts,0.0049,0.0003
+FeMoco,State preparation,0.0024,0.0002
+FeMoco,Cycle time,0.0001,0.0

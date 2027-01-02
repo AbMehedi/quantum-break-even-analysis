@@ -18,7 +18,9 @@ $$
 E_C = \text{core-hours} \times \text{watts per core}
 $$
 
-When a paper reports node-hours, we use watts per node instead. Watts per core comes from published full-load server measurements.
+When a paper reports node-hours, we use watts per node instead. Watts per core comes from published full-load server measurements. Each paper gets the value for its own processors where they are known; otherwise we use the general range of 3.7 to 7.7 W.
+
+**Same accuracy.** Each classical cost gets an [accuracy class](data.md#accuracy-classes). Only methods near the 1.6 mHa target, or extrapolated or projected to it, count as baselines. The rest are shown as bounds.
 
 ## Step 2: quantum machine
 
@@ -27,7 +29,7 @@ OpenFermion's surface-code model turns gate and logical-qubit counts into physic
 | Setting | Value |
 | --- | --- |
 | Surface-code cycle | 1 microsecond |
-| Magic-state factories | 4 |
+| Magic-state factories | 4, with 8 as a second case |
 | Chance that the whole run fails | At most 10% |
 | Qubit error rate | 0.1%, 0.01% and 0.001% |
 | Phase-estimation error | 1 mHa for all gate counts |
@@ -42,7 +44,9 @@ $$
 
 Here \(n\) is the number of times the quantum run is repeated. If the real power per physical qubit is below \(p^{*}\), quantum uses less energy.
 
-**Worked example.** Take the high end of Koh et al. for P450: 71,138 core-hours at 7.7 W is 548 kWh. The quantum machine has 3.30 million qubits and runs for 14.8 hours. So \(p^{*}\) = 548 kWh / (3.30 million × 14.8 h) = **11 mW per qubit**.
+**Full procedure.** For FeMoco we also count state preparation and repeated runs, from Berry et al. (2025). Preparation gates are added to each run, and the run is repeated twice. For a 95% confidence interval of ±1 mHa, each phase estimation is also 1.71 times longer. We derived that factor from their published total. The published preparation cost is for the 76-orbital FeMoco model only, so P450 shows repeated runs without it.
+
+**Worked example.** Take the high end of Koh et al. for P450: 71,138 core-hours at 3.7 W is 263 kWh. The quantum machine has 3.30 million qubits and runs for 14.8 hours. So \(p^{*}\) = 263 kWh / (3.30 million × 14.8 h) = **5.4 mW per qubit**.
 
 Cooling and power losses of the building (PUE) multiply both sides. If both machines sit in similar buildings, PUE cancels, so it is left out. Reported energies are therefore before building overhead.
 
@@ -56,9 +60,13 @@ On the same grid, carbon gives the same winner as energy. On different grids it 
 
 ## Step 5: uncertainty
 
-Every uncertain input is a range. We draw samples across all ranges and calculate **Sobol indices**, which show how much of the variation each input causes. The method is variance-based sensitivity analysis from the SALib library, with 4,096 base samples and seed 42.
+Every uncertain input is a range, and two methods use those ranges.
 
-The present ranking covers power per qubit, core-hours, watts per core, repeated runs, algorithm and qubit error rate. Cycle time and manufacturing are not included yet.
+**Chance of advantage.** We draw 100,000 random combinations and calculate the break-even power for each. The chance of advantage at a given hardware power is the share of combinations whose break-even power is above it. Hardware power is the axis of the chart, so we never have to guess it. Each classical method, algorithm and error rate is shown separately, because averaging them would mean guessing which one people will use.
+
+**Ranking.** **Sobol indices** show how much of the variation in break-even power involves each input. This is variance-based sensitivity analysis from the SALib library, with 4,096 base samples and seed 42. Only here, each algorithm, error rate and classical method counts as equally likely.
+
+**Ranges.** Core-hours and watts come from each paper. State preparation and run length come from Berry et al. and apply to FeMoco only. Decoding and reaction time runs from 10 microseconds, the usual assumption, to 63, a measured value. By default every factor in a range is equally likely. We repeat the test with two other shapes, and call a result undecided if its verdict changes. Manufacturing is not included.
 
 ## How we judge a result
 

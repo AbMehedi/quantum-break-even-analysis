@@ -1,0 +1,28 @@
+# Runs both notebooks on Windows, macOS and Linux. Each one stops with an error if a table differs from results/stage1/.
+name: Notebooks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false  # show the result for every system, even if one fails
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.13"]
+        include:
+          - {os: ubuntu-latest, python: "3.10"}  # oldest supported version
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install nbconvert ipykernel -r requirements-notebook.txt
+      - run: python -m jupyter nbconvert --to notebook --execute --output-dir executed notebooks/figures.ipynb notebooks/advantage.ipynb

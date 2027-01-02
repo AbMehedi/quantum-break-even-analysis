@@ -1,0 +1,8 @@
+# Everything the notebooks need, without Docker. Two versions are pinned because they affect the numbers.
+openfermion==1.8.1
+SALib==1.6.0
+numpy
+scipy
+pandas
+pyyaml
+matplotlib

@@ -1,0 +1,10 @@
+system,method,side,low_kwh,high_kwh
+P450,"Selected CI, Koh 2026",classical,90.5427,263.21060000000006
+P450,"Quantum, optimised design",quantum,48.73097222222223,97.46194444444446
+P450,"Quantum, 6 to 12 W per qubit",quantum,292385.8333333333,584771.6666666666
+FeMoco,"Neural net + AFQMC, 2026",classical,2464.0,4166.4
+FeMoco,"Selected CI, Koh 2026",classical,2141.93,35989.9
+FeMoco,"DMRG series, Zhai 2026",classical,18275.360399999998,23536.449
+FeMoco,DMRG without extrapolation,classical,26928000.0,34680000.0
+FeMoco,"Quantum, optimised design",quantum,187.90880555555557,375.81761111111115
+FeMoco,"Quantum, 6 to 12 W per qubit",quantum,1127452.8333333333,2254905.6666666665

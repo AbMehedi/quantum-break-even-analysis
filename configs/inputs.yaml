@@ -3,7 +3,7 @@
 #         secondary = taken from a summary, search result or news report; read the primary before citing
 #         assumed = our choice, no source yet
 # Write exponents with a sign (4.08e+9), or YAML reads them as text.
-as_of: 2027-01-01
+as_of: 2027-01-02
 
 # Whole-server power at 100% SPECpower_ssj2008 load / physical cores. SPECpower is a Java workload; chemistry codes may draw more.
 # Low: 2x EPYC 7713, 256 GB, 468 W / 128 cores; same CPUs and memory as the Improv nodes used by arXiv:2611.34889.
@@ -11,12 +11,24 @@ as_of: 2027-01-01
 watts_per_core: {range: [3.7, 7.7], unit: W per physical core, status: secondary, source: "SPECpower_ssj2008 results 20210221-01064 (low) and 20190409-00952 (high), spec.org, accessed 2027-01-01"}
 grid_g_per_kwh: {range: [20, 736], unit: g CO2e/kWh, status: secondary, source: "Schilter et al. 2024, full text not yet checked; national averages for 2025 run from about 28 (Norway) to 699 (South Africa), Ember via Our World in Data"}
 
+# accuracy, against the 1.6 mHa target:
+#   A = reported error at or below the target, full cost known
+#   B = near the target, or extrapolated or projected to it
+#   C = misses the target, error unknown, or only part of the cost. A bound, never a headline
+# best_supported: the baseline with the strongest evidence. superseded: kept for comparison, not used as the high end
+# watts_per_core: the paper's own hardware where known; otherwise the general range above applies
 classical:
-  - {id: p450_goings, system: P450, label: "DMRG, Goings 2022", core_hours: [4570, 36564], convergence: "projected, disputed", status: verified, source: "Goings et al. 2022 Table 2: estimates for space X at bond dimension 1500 and 3000, not completed runs; energies for spaces d and e disputed by arXiv:2611.34889"}
-  - {id: p450_koh, system: P450, label: "Selected CI, Koh 2026", core_hours: [24471, 71138], convergence: extrapolated, status: verified, source: "arXiv:2611.34889 Fig. 3 table, PT2 criterion: (0.8808-2.561)e8 allocated core-s; one spin state, 2MS=5"}
-  - {id: femoco_afqmc, system: FeMoco, label: "Neural net + AFQMC, 2026", node_hours: [2240, 2240], watts_per_node: [1100, 1860], convergence: "near reference, bias not bounded", status: secondary, source: "1280 nodes x 1.75 h as cited in arXiv:2611.34889 Fig. 3; primary paper not read. Node power: TOP500 42.22 MW / (13,789,440 cores / 608 per node) = 1.86 kW; low end assumed 60%"}
-  - {id: femoco_koh, system: FeMoco, label: "Selected CI, Koh 2026", core_hours: [578900, 9727000], convergence: extrapolated, status: verified, source: "arXiv:2611.34889 Fig. 3 table, PT2 criterion: (2.084-35.02)e9 allocated core-s"}
-  - {id: femoco_dmrg, system: FeMoco, label: "DMRG reference", core_hours: [4.08e+9, 4.08e+9], convergence: extrapolated, status: secondary, source: "Projection for two UDMRG sweeps, quoted in arXiv:2611.34889 Sec. III; primary paper not read"}
+  - {id: p450_goings, system: P450, label: "DMRG, Goings 2022", core_hours: [4570, 36564], accuracy: C, error: "not reported at 58 orbitals", scope: "single run, estimated", convergence: "projected, disputed", status: verified, source: "Goings et al. 2022 Table 2: estimates for space X at bond dimension 1500 and 3000, not completed runs; energies for spaces d and e disputed by arXiv:2611.34889"}
+  - {id: p450_koh, system: P450, label: "Selected CI, Koh 2026", core_hours: [24471, 71138], watts_per_core: [3.7, 3.7], accuracy: B, best_supported: true, error: "1.6 mHa, by extrapolation", scope: "single run, one spin state", convergence: extrapolated, status: verified, source: "arXiv:2611.34889 Fig. 3 table, PT2 criterion: (0.8808-2.561)e8 allocated core-s; one spin state, 2MS=5. Hardware: Improv (EPYC 7713) and Spark clusters; power is for the Improv processors"}
+  - {id: femoco_afqmc, system: FeMoco, label: "Neural net + AFQMC, 2026", node_hours: [2240, 2240], watts_per_node: [1100, 1860], accuracy: B, error: "0.93 mHa above the reference, not a bound", scope: "full workflow, one state", convergence: "completed, bias not bounded", status: secondary, source: "Shang et al., SC26, pp. 39-50, not read. 1280 nodes x 1.75 h from arXiv:2611.34889 Fig. 3; error and end-to-end timing from supercomputing.news, 21 Nov 2026. Node power: TOP500 42.22 MW / (13,789,440 cores / 608 per node) = 1.86 kW; low end assumed 60%"}
+  - {id: femoco_koh, system: FeMoco, label: "Selected CI, Koh 2026", core_hours: [578900, 9727000], watts_per_core: [3.7, 3.7], accuracy: B, error: "1.6 mHa, by extrapolation", scope: "single run", convergence: extrapolated, status: verified, source: "arXiv:2611.34889 Fig. 3 table, PT2 criterion: (2.084-35.02)e9 allocated core-s. Hardware as for p450_koh"}
+  # Zhai et al. ran on 2x EPYC 9474F nodes (96 cores, 1.5 TB). No SPECpower result was found for that processor. Stand-in: 2x EPYC 9654
+  # servers, same 360 W processor rating, 630-817 W at 100% load (spec.org, 2022 Q4 results), divided by 96 cores. Less memory, so possibly low.
+  - {id: femoco_zhai_dmrg, system: FeMoco, label: "DMRG series, Zhai 2026", core_hours: [2768994, 2768994], watts_per_core: [6.6, 8.5], accuracy: B, best_supported: true, error: "0.5 mHa from consensus, by extrapolation", scope: "12-point series plus largest run, one spin isomer", convergence: "completed, then extrapolated", status: verified, source: "Zhai et al. 2026, arXiv:2601.04621 SM Table 17, BS8-E. Largest run alone is 8.76 kcal/mol above the extrapolated energy"}
+  - {id: femoco_dmrg, system: FeMoco, label: "DMRG without extrapolation", core_hours: [4.08e+9, 4.08e+9], watts_per_core: [6.6, 8.5], accuracy: B, superseded: true, error: "1 kcal/mol, projected", scope: "two sweeps at bond dimension 393,000", convergence: projected, status: verified, source: "Zhai et al. 2026, arXiv:2601.04621, cost section: projection, never run"}
+  - {id: femoco_zhai_cc, system: FeMoco, label: "Coupled-cluster series, Zhai 2026", core_hours: [67718, 67718], watts_per_core: [6.6, 8.5], accuracy: C, error: "3.5 mHa above consensus before the final correction", scope: "partial: full-space triples, dimer correction and state search not costed", convergence: "completed, then extrapolated", status: verified, source: "Sum of iterations x CPU hours over seven subspaces, arXiv:2601.04621 SM Table 18, BS8-E; derived by us"}
+  - {id: femoco_zhai_ccfull, system: FeMoco, label: "Full-space coupled cluster, Zhai 2026", core_hours: [894000, 894000], watts_per_core: [6.6, 8.5], accuracy: C, error: "about 4 mHa, higher excitations missing", scope: "single run, estimated", convergence: projected, status: verified, source: "arXiv:2601.04621, cost section: 8.94e5 CPU core-hours, never run; post-quadruples contribution estimated at -4.0 mHa"}
+  - {id: femoco_gpu, system: FeMoco, label: "GPU DMRG, Menczer 2024", node_hours: [1.7, 1.9], watts_per_node: [7900, 8500], accuracy: C, error: "not reported", scope: "partial: diagonalisation only, seven sweeps at bond dimension 2048", convergence: "completed, not converged", status: secondary, source: "Read by eye from Menczer et al. 2024 Fig. 2 (arXiv:2407.07411), 100-115 min on one DGX-H100. Node power measured on a similar 8-GPU H100 node, arXiv:2412.08602 Table 1"}
 
 # Published wall-plug or model estimates of machine power per physical qubit
 qubit_power:
@@ -29,6 +41,41 @@ quantum:
   - {id: p450_bliss, system: P450, label: BLISS-THC, toffoli: 1.7e+9, logical_qubits: 999, status: verified, source: "arXiv:2501.06165 Table II"}
   - {id: femoco_thc, system: FeMoco, label: THC, toffoli: 3.2e+10, logical_qubits: 2196, status: verified, source: "Lee et al. 2021, Li Hamiltonian, THC rank 450"}
   - {id: femoco_bliss, system: FeMoco, label: BLISS-THC, toffoli: 4.3e+9, logical_qubits: 1512, status: verified, source: "arXiv:2501.06165 Table VII"}
+  - {id: p450_sa, system: P450, label: DFTHC+SA, toffoli: 4.91e+8, logical_qubits: 1150, status: verified, source: "Low et al. 2025, arXiv:2502.15882 Table V, CPD1-P450X; our calculation from its formula agrees"}
+  - {id: femoco_sa, system: FeMoco, label: DFTHC+SA, toffoli: 9.99e+8, logical_qubits: 1459, status: verified, source: "Low et al. 2025, arXiv:2502.15882 Tables I and V"}
+
+# State preparation and repeated runs, Berry et al. 2025, arXiv:2409.11748. Applies to the 76-orbital FeMoco model only; none found for P450.
+# toffoli: matrix-product states of bond dimension 4000 and 6000, per run.
+# confidence_stretch: longer phase estimation per run for a 95% interval of +-1 mHa instead of an RMS error of 1 mHa. Derived by us:
+#   (7.27e10 - 2 * 7.33e8) / (2 * 781.8172 * 16923 / 1e-3) / (pi / 2) = 1.71
+# The paper finds two samples are enough, for one candidate state. Searching all 35 candidates would multiply the cost by 35.
+state_preparation: {system: FeMoco, toffoli: [7.33e+8, 1.36e+9], runs: 2, confidence_stretch: 1.71, status: verified, source: "arXiv:2409.11748 Tables I and II and Sec. VII C"}
 
 # Selected-CI CPU seconds per P450 space; fixed-size runs, not all converged to 1.6 mHa
 p450_ladder_cpu_seconds: {values: {C: 18611, D: 107724, E: 171551, F: 2123324, G: 1930924, X: 8421981}, status: secondary, source: "arXiv:2611.34889 Table 4"}
+
+# Quantum cost for the same spaces: [orbitals, Toffoli gates, logical qubits]. Cheapest THC row of each oxo space with error within 1 mHa.
+# Copied here so the analysis runs without the 570 MB dataset; a test compares it with the dataset.
+p450_ladder_quantum: {values: {C: [15, 190000000, 459], D: [23, 580000000, 643], E: [31, 1300000000, 825], F: [41, 2400000000, 1052], G: [43, 2500000000, 1091], X: [58, 7000000000, 1429]}, status: verified, source: "Goings et al. 2022, Zenodo 5941130, oxo resource estimates"}
+
+# Question 2: chance that quantum uses less energy, at each hardware power. Classical, algorithm and preparation ranges come from the entries above.
+# reaction_us: time to decode and react before the next Toffoli gate. Low: assumed in most chemistry estimates, including Lee et al. 2021.
+#   High: average decoder latency measured at code distance 5 by Acharya et al.; our machines need distance 13 to 29, so it could be longer.
+# cycle_us: the model's 1 us, and 1.1 us measured by Acharya et al. factories: 4 is OpenFermion's setting, 8 is our upper limit.
+# Hardware "cooling only": Saadatmand et al. table, energy / time / physical qubits for machines of 3.3, 4.4 and 5.0 million qubits; derived by us.
+#   It counts amplifier and static heat loads only, so it is a minimum.
+advantage:
+  samples: 100000
+  seed: 42
+  runs: 2
+  error_rates: [1.0e-3, 1.0e-4]
+  factories: [4, 8]
+  cycle_us: [1.0, 1.1]
+  reaction_us: [10, 63]
+  hardware:
+    - {label: "Future design", mw: [1, 2], counts: "full stack, idealised", source: "Fellous-Asiani et al. 2023"}
+    - {label: "Current electronics", mw: [15, 30], counts: "control electronics", source: "Fellous-Asiani et al. 2023"}
+    - {label: "Cooling only", mw: [220, 360], counts: "cryogenic wall power, a minimum", source: "Saadatmand et al. 2026, arXiv:2406.06015v3; derived by us"}
+    - {label: "Scaled from today", mw: [6000, 12000], counts: "whole machine, rough", source: "Parker and Vermeer 2023; Dallaire-Demers et al. 2026"}
+  status: assumed
+  source: "Acharya et al. 2024, arXiv:2408.13687 (1.1 us cycle, 63 us latency); ranges chosen by us"

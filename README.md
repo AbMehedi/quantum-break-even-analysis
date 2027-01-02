@@ -1,8 +1,27 @@
 # Quantum break-even analysis
 
+[![Notebooks](https://github.com/AbMehedi/quantum-break-even-analysis/actions/workflows/notebooks.yml/badge.svg)](https://github.com/AbMehedi/quantum-break-even-analysis/actions/workflows/notebooks.yml)
+
 Which way of solving a hard chemistry problem uses less energy and emits less carbon: today's classical methods, or a future fault-tolerant quantum computer? Start with [docs/index.md](docs/index.md); the coding tasks are in [docs/roadmap.md](docs/roadmap.md).
 
-## Quick start
+## Run the notebooks on any computer
+
+You need Python 3.10 or newer and Git. Docker and the dataset are not needed.
+
+```bash
+git clone https://github.com/AbMehedi/quantum-break-even-analysis.git
+cd quantum-break-even-analysis
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install jupyterlab -r requirements-notebook.txt
+jupyter lab notebooks
+```
+
+Open a notebook and choose **Run > Run All Cells**. The last cell checks every table against the saved results.
+
+**In the browser, with nothing installed:** open [figures](https://colab.research.google.com/github/AbMehedi/quantum-break-even-analysis/blob/main/notebooks/figures.ipynb) or [advantage](https://colab.research.google.com/github/AbMehedi/quantum-break-even-analysis/blob/main/notebooks/advantage.ipynb) in Google Colab.
+
+## Quick start for development
 
 You need Git, Make and Docker with Compose. On Windows, use WSL2.
 
@@ -35,7 +54,8 @@ docker compose stop docs       # stop it
 3. Commit, run `make test`, push, and open a pull request.
 
 - **Adding a library:** edit `requirements.txt`, run `make lock` then `make build`, and commit both requirements files.
-- **Data and results stay out of Git.** Everyone runs `make data`, which verifies the checksum.
+- **The dataset stays out of Git.** `make data` downloads it and verifies the checksum. Only the tests use it.
+- **Commit `results/stage1/*.csv` with the change that caused them.** The notebooks check themselves against these files.
 - **Every input number needs a source and date**, kept in `configs/`.
 
 ## Layout
@@ -45,10 +65,12 @@ docker compose stop docs       # stop it
 | `docs/`, `zensical.toml` | Documentation site |
 | `src/qbreakeven/` | Project code |
 | `configs/` | Sourced input values |
+| `notebooks/` | How each results plot is made |
 | `scripts/` | Command-line steps |
 | `tests/` | Tests |
 | `archive/` | Superseded documents, local only |
-| `data/`, `results/` | Local only, recreated with `make` |
+| `results/stage1/` | Saved result tables |
+| `data/` | Local only, recreated with `make data` |
 
 On Apple Silicon the image runs under x86 emulation, which is slower and has not been tested.
 

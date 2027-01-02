@@ -1,25 +1,43 @@
 # Data and evidence
 
-All inputs live in `configs/inputs.yaml`. This page explains them and says how far each was checked. Last evidence check: 1 January 2027.
+All inputs live in `configs/inputs.yaml`. This page explains them and says how far each was checked. Last evidence check: 2 January 2027.
 
 **Status:** *verified* = found in the original paper or recomputed here. *Secondary* = taken from another source, or a stand-in. *Assumed* = our choice.
 
 ## Classical cost
 
-| Case | Value | Status | Evidence |
-| --- | --- | --- | --- |
-| P450, DMRG | 4,570 to 36,564 core-hours | Verified | Goings et al., Table 2. These are **projections**, not finished runs. The paper says more may be needed |
-| P450, selected CI | 24,471 to 71,138 core-hours | Verified | Koh et al., Fig. 3 table. Extrapolated to the error target |
-| FeMoco, selected CI | 578,900 to 9,727,000 core-hours | Verified | Koh et al., Fig. 3 table. Extrapolated |
-| FeMoco, neural net + AFQMC | 1,280 nodes for 1.75 hours | Secondary | Cited by Koh et al. The original paper has not been read |
-| FeMoco, DMRG | 4.08 billion core-hours | Secondary | Projection quoted by Koh et al. The original paper has not been read |
+| Case | Value | Status | Class | Evidence |
+| --- | --- | --- | --- | --- |
+| P450, DMRG | 4,570 to 36,564 core-hours | Verified | C | Goings et al., Table 2. These are **projections**, not finished runs. No error is given at 58 orbitals |
+| P450, selected CI | 24,471 to 71,138 core-hours | Verified | B | Koh et al., Fig. 3 table. Extrapolated to the error target |
+| FeMoco, selected CI | 578,900 to 9,727,000 core-hours | Verified | B | Koh et al., Fig. 3 table. Extrapolated |
+| FeMoco, neural net + AFQMC | 1,280 nodes for 1.75 hours | Secondary | B | Shang et al., quoted by Koh et al. and a news report. 0.93 mHa above the reference, not a bound. Original not read |
+| FeMoco, DMRG series | 2,768,994 core-hours | Verified | B | Zhai et al., Table 17. Completed runs, then extrapolated. **Best supported** |
+| FeMoco, DMRG without extrapolation | 4.08 billion core-hours | Verified | B | Zhai et al. Projection, never run. Kept for comparison only |
+| FeMoco, coupled-cluster series | 67,718 core-hours | Verified | C | Sum of Zhai et al., Table 18. Leaves out parts of the method |
+| FeMoco, full-space coupled cluster | 894,000 core-hours | Verified | C | Zhai et al. Projection. Misses about 4 mHa |
+| FeMoco, GPU DMRG | 1.7 to 1.9 node-hours | Secondary | C | Read from Menczer et al., Fig. 2. Not converged, diagonalisation only |
+
+### Accuracy classes
+
+Energies can be compared fairly only at the same accuracy. The target is 1.6 mHa.
+
+| Class | Rule | Use |
+| --- | --- | --- |
+| **A** | Reported error at or below the target, and the full cost is known | Headline |
+| **B** | Near the target, or extrapolated or projected to it | Baseline, with its label |
+| **C** | Misses the target, has no reported error, or counts only part of the work | Bound only |
+
+No method is in class A today. All FeMoco entries use the same model, 113 electrons in 76 orbitals, and all P450 entries use 63 electrons in 58 orbitals.
+
+**No GPU value for P450.** Menczer et al. (2024) and Brower et al. (2026) ran P450 on GPUs but do not report its run time, so we give no number.
 
 ### How finished is each classical cost?
 
 | Label | Meaning | Everyday example | Where it applies |
 | --- | --- | --- | --- |
-| **Projected** | Estimated without completing the full run | You time one wall, then estimate painting the whole house | P450 DMRG, FeMoco DMRG |
-| **Extrapolated** | Real smaller runs, with their trend extended to the target | You run 1, 2 and 5 km, then predict your marathon time | P450 and FeMoco selected CI |
+| **Projected** | Estimated without completing the full run | You time one wall, then estimate painting the whole house | P450 DMRG, FeMoco DMRG without extrapolation |
+| **Extrapolated** | Real smaller runs, with their trend extended to the target | You run 1, 2 and 5 km, then predict your marathon time | P450 and FeMoco selected CI, FeMoco DMRG series |
 | **Finished, error not strictly bounded** | The run was completed, but nothing guarantees a maximum error | A scale that is usually close, with no stated tolerance | FeMoco AFQMC |
 
 Extrapolation is one way to make a projection, so the first two overlap. Neither is a finished run at the target accuracy of 1.6 mHa.
@@ -34,8 +52,10 @@ Extrapolation is one way to make a projection, so the first two overlap. Neither
 
 | Input | Value | Status | Evidence |
 | --- | --- | --- | --- |
-| Watts per core, low | 3.7 W | Secondary | [SPEC result](https://www.spec.org/power_ssj2008/results/res2021q1/power_ssj2008-20210221-01064.html): 468 W for 128 cores. Same processors and memory as the Argonne cluster used by Koh et al. |
+| Watts per core, low | 3.7 W | Secondary | [SPEC result](https://www.spec.org/power_ssj2008/results/res2021q1/power_ssj2008-20210221-01064.html): 468 W for 128 cores. Same processors and memory as the Argonne cluster used by Koh et al., so it is used for both of their costs |
 | Watts per core, high | 7.7 W | Secondary | [SPEC result](https://www.spec.org/power_ssj2008/results/res2019q2/power_ssj2008-20190409-00952.html): 432 W for 56 cores. **Stand-in**: Goings et al. do not name their hardware |
+| Watts per core, Zhai et al. | 6.6 to 8.5 W | Secondary | **Stand-in**: [servers](https://www.spec.org/power_ssj2008/results/res2022q4/) with two EPYC 9654, 630 to 817 W, divided by 96 cores. The paper used two EPYC 9474F, for which we found no result |
+| Watts per GPU node | 7,900 to 8,500 W | Secondary | [Measured](https://arxiv.org/abs/2412.08602) on a similar 8-GPU H100 node during AI work |
 | Watts per node (AFQMC) | 1,100 to 1,860 W | Secondary | High end: TOP500 system power divided by node count. Low end: assumed 60% |
 
 SPEC runs a Java workload, so chemistry codes may draw more.
@@ -48,7 +68,9 @@ SPEC runs a Java workload, so chemistry codes may draw more.
 | P450, BLISS-THC | 1.7 billion | 999 | Verified | Caesura et al., Table II |
 | FeMoco, THC | 32 billion | 2,196 | Verified | Lee et al. |
 | FeMoco, BLISS-THC | 4.3 billion | 1,512 | Verified | Caesura et al., Table VII |
-| FeMoco, DFTHC+SA | 1.0 billion | 1,459 | Verified, **not in the model yet** | Low et al., Table I |
+| FeMoco, DFTHC+SA | 1.0 billion | 1,459 | Verified | Low et al., Table I |
+| P450, DFTHC+SA | 0.49 billion | 1,150 | Verified | Low et al., Table V. Our calculation from their formula agrees |
+| FeMoco, state preparation | 0.73 to 1.36 billion per run | 682 to 833 | Verified | Berry et al., Table I. Two runs needed, for one candidate state |
 
 ## Power per physical qubit
 

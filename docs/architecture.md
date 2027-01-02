@@ -2,15 +2,23 @@
 
 The project is a small batch pipeline: inputs go in, numbers and figures come out. There is no server, database or user interface apart from this documentation site.
 
-## Data flow today
+## Data flow
 
 ```mermaid
 flowchart TD
-  I[configs/inputs.yaml<br/>sourced input values] --> R[scripts/run_stage1.py]
-  Z[data/raw<br/>P450 dataset] --> P[p450.py<br/>reads cost tables]
-  P --> R
-  M[model.py<br/>energy, power, carbon] --> R
+  I[configs/inputs.yaml<br/>sourced input values] --> IN[inputs.py<br/>load and check]
+  IN --> A[analysis.py<br/>result tables]
+  M[model.py<br/>energy, power, carbon] --> A
   O[OpenFermion<br/>surface-code cost] --> M
+  A --> L[plots.py<br/>figures]
+  A --> R[scripts/run_stage1.py]
+  L --> R
+  A --> V[advantage.py<br/>chance of advantage]
+  V --> L
+  V --> R
+  A --> N[notebooks/*.ipynb]
+  V --> N
+  L --> N
   R --> C[results/stage1/*.csv]
   R --> G[docs/images/*.png]
   R --> D[docs/results.md]
@@ -21,36 +29,22 @@ flowchart TD
 | Part | Job | Must not |
 | --- | --- | --- |
 | `configs/inputs.yaml` | Hold every input value | Hold calculated values |
+| `inputs.py` | Load the file and check the classical entries | Calculate results |
 | `model.py` | Formulas only | Read files or draw figures |
-| `p450.py` | Read and recompute the published P450 tables | Know about energy or carbon |
-| `run_stage1.py` | Connect the parts and write outputs | Contain input numbers |
+| `p450.py` | Read and recompute the published P450 tables, for the tests | Know about energy or carbon |
+| `analysis.py` | Build the table behind each results-page figure | Write files or draw figures |
+| `advantage.py` | Sample the ranges: chance of advantage, and the ranking | Assume a hardware power |
+| `plots.py` | Draw those figures | Calculate |
+| `run_stage1.py` | Write the CSV files, figures and results page | Contain input numbers |
+| `notebooks/*.ipynb` | Show how each results-page figure is made | Contain its own formulas |
 
-`run_stage1.py` breaks its own rule today: it does calculation, plotting and page writing in one file, and the core-hour limits for the sensitivity run are typed into it.
-
-## Planned structure
-
-```mermaid
-flowchart LR
-  Y[inputs.yaml] --> IN[inputs.py<br/>load and check]
-  IN --> AN[analysis.py<br/>build result tables]
-  P[p450.py] --> AN
-  M[model.py] --> AN
-  AN --> S[sensitivity.py]
-  AN --> PL[plots.py]
-  S --> PL
-  AN --> RE[report.py]
-  S --> RE
-  PL --> F[figures]
-  RE --> T[results page and CSV]
-```
-
-The run script then becomes a short list of calls. The steps are in the [Roadmap](roadmap.md).
+The results page is still written inside `run_stage1.py`, along with the accuracy-class and state-preparation tables. The study-guide figures still have their own script, which contains some input values.
 
 ## Design decisions
 
 | Decision | Reason |
 | --- | --- |
-| Published data only | No compute cluster or power meter is available. For P450, watts per core drives under 1% of the variation |
+| Published data only | No compute cluster or power meter is available. Watts per core drives under 1% of the variation in the power target |
 | Break-even power as the main result | It needs no guess about future quantum hardware |
 | One surface-code model for all cases | Otherwise differences could come from the model, not the algorithm |
 | Plain YAML, not a database | A few dozen values, easy to review in a pull request |

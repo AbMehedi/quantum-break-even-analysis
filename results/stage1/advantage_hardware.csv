@@ -1,0 +1,65 @@
+system,classical,algorithm,error_rate,hardware,chance_low,chance_high,verdict
+P450,"Selected CI, Koh 2026",BLISS-THC,0.001,Future design,0.27486999999999995,0.80046,undecided
+P450,"Selected CI, Koh 2026",BLISS-THC,0.001,Current electronics,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",BLISS-THC,0.001,Cooling only,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",BLISS-THC,0.001,Scaled from today,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",BLISS-THC,0.0001,Future design,0.99718,1.0,quantum
+P450,"Selected CI, Koh 2026",BLISS-THC,0.0001,Current electronics,0.0010099999999999554,0.14349,undecided
+P450,"Selected CI, Koh 2026",BLISS-THC,0.0001,Cooling only,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",BLISS-THC,0.0001,Scaled from today,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.001,Future design,0.97716,1.0,quantum
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.001,Current electronics,0.0,0.006380000000000052,classical
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.001,Cooling only,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.001,Scaled from today,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Future design,1.0,1.0,quantum
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Current electronics,0.41013999999999995,0.78293,undecided
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Cooling only,0.0,0.0,classical
+P450,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Scaled from today,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.001,Future design,0.99564,1.0,quantum
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.001,Current electronics,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.001,Cooling only,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.001,Scaled from today,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.0001,Future design,1.0,1.0,quantum
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.0001,Current electronics,0.30506999999999995,0.6945,undecided
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.0001,Cooling only,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",BLISS-THC,0.0001,Scaled from today,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.001,Future design,1.0,1.0,quantum
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.001,Current electronics,0.04859999999999998,0.56543,undecided
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.001,Cooling only,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.001,Scaled from today,0.0,0.0,classical
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.0001,Future design,1.0,1.0,quantum
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.0001,Current electronics,0.95767,1.0,undecided
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.0001,Cooling only,0.0,0.005229999999999957,classical
+FeMoco,"Neural net + AFQMC, 2026",DFTHC+SA,0.0001,Scaled from today,0.0,0.0,classical
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.001,Future design,0.9963,1.0,quantum
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.001,Current electronics,0.23819,0.48424999999999996,undecided
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.001,Cooling only,0.0,0.0,classical
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.001,Scaled from today,0.0,0.0,classical
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.0001,Future design,1.0,1.0,quantum
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.0001,Current electronics,0.72902,0.90915,undecided
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.0001,Cooling only,0.020889999999999964,0.09282999999999997,undecided
+FeMoco,"Selected CI, Koh 2026",BLISS-THC,0.0001,Scaled from today,0.0,0.0,classical
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.001,Future design,1.0,1.0,quantum
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.001,Current electronics,0.6292599999999999,0.8636,undecided
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.001,Cooling only,0.00024999999999997247,0.022279999999999966,classical
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.001,Scaled from today,0.0,0.0,classical
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Future design,1.0,1.0,quantum
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Current electronics,0.98291,1.0,quantum
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Cooling only,0.30103,0.47489000000000003,undecided
+FeMoco,"Selected CI, Koh 2026",DFTHC+SA,0.0001,Scaled from today,0.0,0.0,classical
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.001,Future design,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.001,Current electronics,0.63844,0.98974,undecided
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.001,Cooling only,0.0,0.0,classical
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.001,Scaled from today,0.0,0.0,classical
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.0001,Future design,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.0001,Current electronics,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.0001,Cooling only,0.009059999999999957,0.22609,undecided
+FeMoco,"DMRG series, Zhai 2026",BLISS-THC,0.0001,Scaled from today,0.0,0.0,classical
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.001,Future design,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.001,Current electronics,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.001,Cooling only,0.0,0.009099999999999997,classical
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.001,Scaled from today,0.0,0.0,classical
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.0001,Future design,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.0001,Current electronics,1.0,1.0,quantum
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.0001,Cooling only,0.67049,0.92807,undecided
+FeMoco,"DMRG series, Zhai 2026",DFTHC+SA,0.0001,Scaled from today,0.0,0.0,classical

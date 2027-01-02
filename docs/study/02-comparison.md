@@ -36,7 +36,7 @@ All three quantum options use the same main algorithm, **quantum phase estimatio
 | **BLISS-THC** ([Caesura et al. 2025](https://doi.org/10.1103/yngp-5fpm)) | Use the fixed number of electrons to shrink the problem first | 1.7 billion | 4.3 billion |
 | **DFTHC+SA** ([Low et al. 2025](https://doi.org/10.1103/pb2g-j9cw)) | Better compression, plus "spectral amplification" that needs fewer repetitions | 0.49 billion* | 1.0 billion |
 
-*Derived by us from values in that paper. See [Evidence](08-evidence.md#the-derived-gate-count).
+*Published in Table V of that paper; our calculation agrees. See [Evidence](08-evidence.md#the-derived-gate-count).
 
 BLISS-THC is the main case in the report. DFTHC+SA shows what a newer algorithm changes.
 

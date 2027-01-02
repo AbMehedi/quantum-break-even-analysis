@@ -38,7 +38,7 @@ Good research shows where it could be wrong. Points marked **new** come from ext
     | 8 | 3.84 million | 8.0 | 3.0–18 mW | 22–37 mW |
     | 16 | 4.98 million | 4.0 | 4.6–28 mW | 37–63 mW |
 
-    A machine designed for low energy could therefore face an easier target than the report states. The limit is how fast states can be delivered to the data qubits, which this model does not check.
+    A machine designed for low energy could therefore face an easier target than the report states. The limit is how fast gates can be processed. With 16 factories one Toffoli gate is needed every 8 to 9 microseconds, faster than the 10 microseconds usually assumed for decoding and reacting, so the 16-factory row is probably out of reach.
 
 ## Data and evidence
 

@@ -1,0 +1,16 @@
+system,classical,convergence,error_rate,low_mw,high_mw
+P450,"Selected CI, Koh 2026",extrapolated,0.001,1.8580113605595343,5.4012999945847815
+P450,"Selected CI, Koh 2026",extrapolated,0.0001,13.27749259929278,38.59810667845572
+P450,"Selected CI, Koh 2026",extrapolated,1e-05,45.741631145211706,132.97242272110134
+FeMoco,"Neural net + AFQMC, 2026","completed, bias not bounded",0.001,13.112743666882148,22.17245747309163
+FeMoco,"Neural net + AFQMC, 2026","completed, bias not bounded",0.0001,86.81469009786383,146.79574871093337
+FeMoco,"Neural net + AFQMC, 2026","completed, bias not bounded",1e-05,348.3424047501237,589.0153389411182
+FeMoco,"Selected CI, Koh 2026",extrapolated,0.001,11.398773962014966,191.5285443574358
+FeMoco,"Selected CI, Koh 2026",extrapolated,0.0001,75.46712222456067,1268.0405905653854
+FeMoco,"Selected CI, Koh 2026",extrapolated,1e-05,302.81048985650665,5087.990386654415
+FeMoco,"DMRG series, Zhai 2026","completed, then extrapolated",0.001,97.25654072446785,125.25463578151165
+FeMoco,"DMRG series, Zhai 2026","completed, then extrapolated",0.0001,643.9000606951188,829.2652296831077
+FeMoco,"DMRG series, Zhai 2026","completed, then extrapolated",1e-05,2583.637576871421,3327.412030819255
+FeMoco,DMRG without extrapolation,projected,0.001,143303.5557880692,184557.60972705882
+FeMoco,DMRG without extrapolation,projected,0.0001,948760.5417837977,1221888.5765397393
+FeMoco,DMRG without extrapolation,projected,1e-05,3806884.8519120663,4902806.248674631

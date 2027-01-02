@@ -3,6 +3,11 @@ data/*
 !data/.gitkeep
 results/*
 !results/.gitkeep
+# The notebooks check themselves against these tables
+!results/stage1/
+results/stage1/*
+!results/stage1/*.csv
+results/stage1/sensitivity_p450.csv
 
 # Superseded documents, kept on this machine only
 archive/

@@ -10,6 +10,9 @@ Nobody can answer that directly, because no quantum computer of the needed size 
 
 This guide explains the whole study from the ground up. It follows our report, *How Efficient Must a Quantum Computer Be? Energy and Carbon Break-Even for Two Hard Chemistry Problems*.
 
+!!! note "Older numbers"
+    This guide and its figures use the inputs of 1 January 2027. Since then the classical costs were re-checked and sorted by accuracy. The current values are in [Results](../results.md): for example, 1.9 to 5.4 mW for P450 instead of 0.35 to 11 mW.
+
 ## The answer in one picture
 
 ![Break-even power per physical qubit for five classical methods and two quantum algorithms, against three hardware levels](../images/study/breakeven-light.svg#only-light)

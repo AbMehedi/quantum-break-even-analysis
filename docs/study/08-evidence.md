@@ -14,7 +14,7 @@ A result is only as good as its weakest input. This chapter shows how solid each
 | The published P450 gate and qubit counts are correct | 447 rows recomputed: qubits exact, gates within 5% | **Established** |
 | P450 needs 1.7 billion gates with BLISS-THC | Caesura et al. 2025, Table II | Theoretical |
 | FeMoco needs 1.0 billion gates with DFTHC+SA | Low et al. 2025, Table I | Theoretical |
-| P450 needs 0.49 billion gates with DFTHC+SA | Derived by us from the paper's formula | Theoretical, **not published** |
+| P450 needs 0.49 billion gates with DFTHC+SA | Low et al. 2025, Table V | Theoretical |
 | P450 costs 4,570–36,564 core-hours with DMRG | Goings et al. 2022, Table 2 | Estimated, **disputed** |
 | P450 costs 24,500–71,100 core-hours with selected CI | Koh et al. 2026, Fig. 3 | Extrapolated |
 | FeMoco costs 0.58–9.7 million core-hours with selected CI | Koh et al. 2026, Fig. 3 | Extrapolated |
@@ -46,7 +46,7 @@ Here \(\lambda\) is the effective size of the problem, \(\sigma\) = 1 mHa is the
 | FeMoco (test) | 43.6538 | 14,563 | 0.999 billion, matches the published value |
 | P450 | 32.7923 | 9,535 | 0.49 billion |
 
-The formula returns the published FeMoco number, which supports using it for P450. A published P450 value would still be better.
+The formula returns the published FeMoco number, which supports using it for P450. Table V of the paper also lists the P450 value, 0.491 billion, which agrees.
 
 ## Where the watts come from
 
